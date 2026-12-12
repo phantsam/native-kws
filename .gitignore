@@ -1,7 +1,23 @@
 # environment
 .venv/
+.venv-*/
+venv/
+.env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
 # data (download + rebuild: see README "Setup")
 data/
@@ -14,3 +30,12 @@ cache/
 # recording rig outputs (large audio)
 rig/out/
 rig/stimulus/
+
+# ESP-IDF generated configs (sdkconfig.defaults* are source and stay tracked)
+sdkconfig.*
+!sdkconfig.defaults
+!sdkconfig.defaults.*
+
+# firmware build outputs
+*.bin
+*.elf
