@@ -1,0 +1,557 @@
+I (234) esp_image: segment 4: paddr=00158de8 vaddr=403837e0 sizeESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420082b7
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Nov 25 2026 00:17:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.1
+I (27) boot: efuse block revision: v1.2
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (29) boot.esp32s3: SPI Mode       : QIO
+I (29) boot.esp32s3: SPI Flash Size : 8MB
+I (29) boot: Enabling RNG early entropy source...
+I (30) boot: Partition Table:
+I (30) boot: ## Label            Usage          Type ST Offset   Length
+I (30) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (31) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (31) boot:  2 factory          factory app      00 00 00010000 00177000
+I (32) boot: End of partition table
+I (32) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=5187ch (333948) map
+I (82) esp_image: segment 1: paddr=000618a4 vaddr=3fc99600 size=02f8ch ( 12172) load
+I (85) esp_image: segment 2: paddr=00064838 vaddr=40378000 size=0b7e0h ( 47072) load
+I (94) esp_image: segment 3: paddr=00070020 vaddr=42000020 size=e8dc0h (953792) map
+I (236) esp_image: segment 4: paddr=00158de8 vaddr=403837e0 size=05d50h ( 23888) load
+I (241) esp_image: segment 5: paddr=0015eb40 vaddr=600fe000 size=0001ch (    28) load
+I (248) boot: Loaded app from partition at offset 0x10000
+I (248) boot: Disabling RNG early entropy source...
+I (249) octal_psram: vendor id    : 0x0d (AP)
+I (249) octal_psram: dev id       : 0x02 (generation 3)
+I (249) octal_psram: density      : 0x03 (64 Mbit)
+I (250) octal_psram: good-die     : 0x01 (Pass)
+I (250) octal_psram: Latency      : 0x01 (Fixed)
+I (250) octal_psram: VCC          : 0x01 (3V)
+I (250) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (251) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (251) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (252) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (252) octal_psram: DriveStrength: 0x00 (1/1)
+I (253) MSPI Timing: PSRAM timing tuning index: 5
+I (253) esp_psram: Found 8MB PSRAM device
+I (253) esp_psram: Speed: 80MHz
+I (254) cpu_start: Multicore app
+I (539) esp_psram: SPI SRAM memory test OK
+I (548) cpu_start: Pro cpu start user code
+I (548) cpu_start: cpu freq: 240000000 Hz
+I (548) app_init: Application information:
+I (548) app_init: Project name:     esp32_kws
+I (548) app_init: App version:      ddb73da-dirty
+I (548) app_init: Compile time:     Nov 25 2026 00:25:43
+I (549) app_init: ELF file SHA256:  d7cf83571...
+I (549) app_init: ESP-IDF:          v5.4.2
+I (549) efuse_init: Min chip rev:     v0.0
+I (549) efuse_init: Max chip rev:     v0.99 
+I (549) efuse_init: Chip rev:         v0.1
+I (549) heap_init: Initializing. RAM available for dynamic allocation:
+I (550) heap_init: At 3FC9E488 len 0004B288 (300 KiB): RAM
+I (550) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (550) heap_init: At 600FE01C len 00001FCC (7 KiB): RTCRAM
+I (550) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (551) spi_flash: detected chip: generic
+I (551) spi_flash: flash io: qio
+I (551) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (551) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (552) main_task: Started on CPU0
+I (562) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (562) main_task: Calling app_main()
+I (4562) kws: [heap boot] internal free 308387 B, largest block 245760 B, min ever free 308387 B
+I (4562) kws: max_internal_size for the arena: 102400 B
+I (4692) kws: [heap after load] internal free 145315 B, largest block 40960 B, min ever free 72399 B
+I (4692) kws: input 'logmel' int8 shape [1,40,101,1] exp -3 | output 'logits' int8 size 12 exp -2
+
+I (4692) dl::Model: Test max_error = 0.0005 (default)
+I (4922) dl::Model: Testing output logits.
+I (4922) dl::Model: Test Pass!
+I (4922) kws: model->test() vs esp-ppq: PASS
+
+TV0 expected 11 (yes) -> predicted 11 (yes) MATCH | margin 12.000 | 219.46 ms
+  chip :  -10.500   4.000  -1.000  -3.250   6.500   2.750   0.250  -5.750   0.250  -5.000  -7.250  18.500
+  host :  -11.262   4.616  -0.380  -3.564   5.565   3.305  -0.035  -5.797  -0.726  -5.203  -8.085  21.225
+
+TV1 expected 5 (no) -> predicted 5 (no) MATCH | margin 6.250 | 219.50 ms
+  chip :  -11.750   7.000   0.250  -2.250   6.750  13.250  -3.000  -6.000  -2.000  -2.750  -5.000   4.750
+  host :  -11.338   6.292   1.420  -1.303   5.437  13.803  -3.653  -5.453  -2.619  -2.962  -4.547   4.568
+
+TV2 expected 9 (stop) -> predicted 9 (stop) MATCH | margin 10.250 | 219.43 ms
+  chip :   -7.250   1.250  -0.250  -1.250  -1.000  -0.250   1.250  -3.750  -3.500  14.250   4.000  -3.750
+  host :   -6.020   0.571   0.064  -1.359  -1.367  -0.250   0.137  -3.317  -3.492  13.239   5.161  -3.725
+
+TV3 expected 0 (_silence_) -> predicted 0 (_silence_) MATCH | margin 8.000 | 219.44 ms
+  chip :    8.250   0.250  -0.750  -1.000  -0.750  -1.000  -1.000  -1.500  -1.750   0.250   0.000  -1.000
+  host :    8.674   0.085  -0.792  -1.312  -0.851  -1.190  -1.059  -1.459  -1.896   0.974  -0.179  -1.326
+
+RESULT: 4/4 predictions match tv_expected_label; mean inference 219.46 ms
+I (5812) kws: [heap after inference] internal free 145079 B, largest block 40960 B, min ever free 72399 B
+
+I (5812) dl::Model: model:main_graph, version:0
+I (5812) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (5812) dl::Model: +----------------+--------------+---------+-------------+
+I (5812) dl::Model: |                    memory summary                     |
+I (5812) dl::Model: +----------------+--------------+---------+-------------+
+I (5812) dl::Model: |                | internal RAM | PSRAM   | FLASH       |
+I (5812) dl::Model: +----------------+--------------+---------+-------------+
+I (5812) dl::Model: | fbs_model      |              |         | 177.50KB    |
+I (5812) dl::Model: |  -- parameter  |              |         |  -- 27.70KB |
+I (5822) dl::Model: +----------------+--------------+---------+-------------+
+I (5822) dl::Model: | parameter_copy |              | 9.48KB  |             |
+I (5822) dl::Model: +----------------+--------------+---------+-------------+
+I (5822) dl::Model: | variable       | 100.00KB     |         |             |
+I (5822) dl::Model: +----------------+--------------+---------+-------------+
+I (5822) dl::Model: | others         | 54.66KB      | 42.08KB |             |
+I (5822) dl::Model: +----------------+--------------+---------+-------------+
+I (5822) dl::Model: | total          | 154.66KB     | 51.56KB | 177.50KB    |
+I (5822) dl::Model: +----------------+--------------+---------+-------------+
+
+
+I (5822) dl::Model: model:main_graph, version:0
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: |                             module summary                             |
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: | name                                    | type              | latency  |
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: | /stem/stem.0/Conv                       | Conv              | 13005us  |
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: | /body/body.0/f2/f2.0/f2.0.0/Conv        | Conv              | 924us    |
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: | /body/body.0/f2/f2.1/f2.1.0/Conv        | Conv              | 804us    |
+I (6062) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6062) dl::Model: | PPQ_Operation_0                         | Transpose         | 3939us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/f2/f2.1/f2.1.1/Reshape     | Reshape           | 11us     |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_1                         | Transpose         | 3702us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | bnfold_conv_0                           | Conv              | 362us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_2                         | Transpose         | 3708us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/f2/f2.1/f2.1.1/Reshape_1   | Reshape           | 3us      |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/ReduceMean                 | ReduceMean        | 2678us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_4                         | Transpose         | 3697us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_3                         | Transpose         | 215us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/f1/f1.0/f1.0.0/Conv        | Conv              | 79us     |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 91us     |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/f1/f1.1/Conv               | Conv              | 70us     |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/Add                        | Add               | 117us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.0/Relu                       | Relu              | 837us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.1/f2/f2.0/f2.0.0/Conv        | Conv              | 741us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_62                        | RequantizeLinear  | 279us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_5                         | Transpose         | 3858us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | /body/body.1/f2/f2.0/f2.0.1/Reshape     | Reshape           | 3us      |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_6                         | Transpose         | 3702us   |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | bnfold_conv_1                           | Conv              | 492us    |
+I (6072) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6072) dl::Model: | PPQ_Operation_7                         | Transpose         | 3709us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/ReduceMean                 | ReduceMean        | 2610us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_61                        | RequantizeLinear  | 239us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_8                         | Transpose         | 214us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_9                         | Transpose         | 3697us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/f1/f1.0/f1.0.0/Conv        | Conv              | 59us     |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 50us     |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/f1/f1.1/Conv               | Conv              | 57us     |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/Add                        | Add               | 42us     |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/Add_1                      | Add               | 38us     |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.1/Relu                       | Relu              | 833us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.2/f2/f2.0/f2.0.0/Conv        | Conv              | 5425us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.2/f2/f2.1/f2.1.0/Conv        | Conv              | 1124us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_10                        | Transpose         | 2851us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.2/f2/f2.1/f2.1.1/Reshape     | Reshape           | 3us      |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_11                        | Transpose         | 2795us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | bnfold_conv_2                           | Conv              | 598us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_12                        | Transpose         | 2776us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.2/f2/f2.1/f2.1.1/Reshape_1   | Reshape           | 3us      |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | /body/body.2/ReduceMean                 | ReduceMean        | 3096us   |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_63                        | RequantizeLinear  | 181us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6082) dl::Model: | PPQ_Operation_13                        | Transpose         | 306us    |
+I (6082) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_14                        | Transpose         | 2787us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.2/f1/f1.0/f1.0.0/Conv        | Conv              | 146us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.2/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 71us     |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.2/f1/f1.1/Conv               | Conv              | 372us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.2/Add                        | Add               | 119us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.2/Relu                       | Relu              | 623us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f2/f2.0/f2.0.0/Conv        | Conv              | 1070us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_15                        | Transpose         | 2852us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f2/f2.0/f2.0.1/Reshape     | Reshape           | 3us      |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_16                        | Transpose         | 2795us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | bnfold_conv_3                           | Conv              | 595us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_17                        | Transpose         | 2776us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/ReduceMean                 | ReduceMean        | 3096us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_64                        | RequantizeLinear  | 181us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_18                        | Transpose         | 306us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | PPQ_Operation_19                        | Transpose         | 2781us   |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f1/f1.0/f1.0.0/Conv        | Conv              | 139us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 72us     |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/f1/f1.1/Conv               | Conv              | 354us    |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/Add                        | Add               | 96us     |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/Add_1                      | Add               | 32us     |
+I (6092) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6092) dl::Model: | /body/body.3/Relu                       | Relu              | 624us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f2/f2.0/f2.0.0/Conv        | Conv              | 1281us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f2/f2.1/f2.1.0/Conv        | Conv              | 299us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_20                        | Transpose         | 1896us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f2/f2.1/f2.1.1/Reshape     | Reshape           | 3us      |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_21                        | Transpose         | 1877us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | bnfold_conv_4                           | Conv              | 250us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_22                        | Transpose         | 1856us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f2/f2.1/f2.1.1/Reshape_1   | Reshape           | 3us      |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/ReduceMean                 | ReduceMean        | 3586us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_65                        | RequantizeLinear  | 124us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_23                        | Transpose         | 399us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_24                        | Transpose         | 1865us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f1/f1.0/f1.0.0/Conv        | Conv              | 90us     |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 93us     |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/f1/f1.1/Conv               | Conv              | 115us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/Add                        | Add               | 26us     |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.4/Relu                       | Relu              | 415us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.5/f2/f2.0/f2.0.0/Conv        | Conv              | 296us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_25                        | Transpose         | 1895us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | /body/body.5/f2/f2.0/f2.0.1/Reshape     | Reshape           | 3us      |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | PPQ_Operation_26                        | Transpose         | 1882us   |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6102) dl::Model: | bnfold_conv_5                           | Conv              | 248us    |
+I (6102) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_27                        | Transpose         | 1858us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/ReduceMean                 | ReduceMean        | 3581us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_66                        | RequantizeLinear  | 125us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_28                        | Transpose         | 399us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_29                        | Transpose         | 1866us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/f1/f1.0/f1.0.0/Conv        | Conv              | 89us     |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 87us     |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/f1/f1.1/Conv               | Conv              | 115us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/Add                        | Add               | 25us     |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/Add_1                      | Add               | 24us     |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.5/Relu                       | Relu              | 417us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.6/f2/f2.0/f2.0.0/Conv        | Conv              | 300us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_68                        | RequantizeLinear  | 124us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_30                        | Transpose         | 1894us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.6/f2/f2.0/f2.0.1/Reshape     | Reshape           | 3us      |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_31                        | Transpose         | 1877us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | bnfold_conv_6                           | Conv              | 249us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_32                        | Transpose         | 1856us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.6/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | /body/body.6/ReduceMean                 | ReduceMean        | 3588us   |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6112) dl::Model: | PPQ_Operation_67                        | RequantizeLinear  | 124us    |
+I (6112) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_33                        | Transpose         | 399us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_34                        | Transpose         | 1865us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/f1/f1.0/f1.0.0/Conv        | Conv              | 91us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 90us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/f1/f1.1/Conv               | Conv              | 114us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/Add                        | Add               | 26us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/Add_1                      | Add               | 24us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.6/Relu                       | Relu              | 421us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f2/f2.0/f2.0.0/Conv        | Conv              | 295us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_35                        | Transpose         | 1894us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f2/f2.0/f2.0.1/Reshape     | Reshape           | 3us      |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_36                        | Transpose         | 1878us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | bnfold_conv_7                           | Conv              | 246us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_37                        | Transpose         | 1857us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/ReduceMean                 | ReduceMean        | 3589us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_69                        | RequantizeLinear  | 123us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_38                        | Transpose         | 400us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | PPQ_Operation_39                        | Transpose         | 1865us   |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f1/f1.0/f1.0.0/Conv        | Conv              | 91us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 91us     |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6122) dl::Model: | /body/body.7/f1/f1.1/Conv               | Conv              | 116us    |
+I (6122) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.7/Add                        | Add               | 27us     |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.7/Add_1                      | Add               | 25us     |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.7/Relu                       | Relu              | 415us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f2/f2.0/f2.0.0/Conv        | Conv              | 1695us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f2/f2.1/f2.1.0/Conv        | Conv              | 710us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_40                        | Transpose         | 2357us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f2/f2.1/f2.1.1/Reshape     | Reshape           | 2us      |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_41                        | Transpose         | 2339us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | bnfold_conv_8                           | Conv              | 473us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_42                        | Transpose         | 2312us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f2/f2.1/f2.1.1/Reshape_1   | Reshape           | 3us      |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/ReduceMean                 | ReduceMean        | 4478us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_44                        | Transpose         | 2324us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_43                        | Transpose         | 492us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f1/f1.0/f1.0.0/Conv        | Conv              | 186us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 120us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/f1/f1.1/Conv               | Conv              | 449us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/Add                        | Add               | 89us     |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.8/Relu                       | Relu              | 525us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.9/f2/f2.0/f2.0.0/Conv        | Conv              | 707us    |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_45                        | Transpose         | 2351us   |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | /body/body.9/f2/f2.0/f2.0.1/Reshape     | Reshape           | 5us      |
+I (6132) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6132) dl::Model: | PPQ_Operation_46                        | Transpose         | 2346us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | bnfold_conv_9                           | Conv              | 470us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_47                        | Transpose         | 2311us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/f2/f2.0/f2.0.1/Reshape_1   | Reshape           | 3us      |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/ReduceMean                 | ReduceMean        | 4470us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_70                        | RequantizeLinear  | 159us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_48                        | Transpose         | 491us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_49                        | Transpose         | 2330us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/f1/f1.0/f1.0.0/Conv        | Conv              | 185us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/f1/f1.0/f1.0.0/Conv/Swish  | Swish             | 107us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/f1/f1.1/Conv               | Conv              | 453us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/Add                        | Add               | 82us     |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/Add_1                      | Add               | 76us     |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.9/Relu                       | Relu              | 521us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.10/f2/f2.0/f2.0.0/Conv       | Conv              | 709us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_50                        | Transpose         | 2352us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.10/f2/f2.0/f2.0.1/Reshape    | Reshape           | 3us      |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_51                        | Transpose         | 2339us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | bnfold_conv_10                          | Conv              | 471us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_52                        | Transpose         | 2319us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.10/f2/f2.0/f2.0.1/Reshape_1  | Reshape           | 2us      |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | /body/body.10/ReduceMean                | ReduceMean        | 4471us   |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6142) dl::Model: | PPQ_Operation_71                        | RequantizeLinear  | 152us    |
+I (6142) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_53                        | Transpose         | 492us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_54                        | Transpose         | 2323us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/f1/f1.0/f1.0.0/Conv       | Conv              | 193us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/f1/f1.0/f1.0.0/Conv/Swish | Swish             | 106us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/f1/f1.1/Conv              | Conv              | 452us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/Add                       | Add               | 90us     |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/Add_1                     | Add               | 77us     |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.10/Relu                      | Relu              | 520us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/f2/f2.0/f2.0.0/Conv       | Conv              | 707us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_73                        | RequantizeLinear  | 154us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_55                        | Transpose         | 2351us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/f2/f2.0/f2.0.1/Reshape    | Reshape           | 3us      |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_56                        | Transpose         | 2340us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | bnfold_conv_11                          | Conv              | 467us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_57                        | Transpose         | 2317us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/f2/f2.0/f2.0.1/Reshape_1  | Reshape           | 2us      |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/ReduceMean                | ReduceMean        | 4470us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_72                        | RequantizeLinear  | 152us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_58                        | Transpose         | 493us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | PPQ_Operation_59                        | Transpose         | 2324us   |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/f1/f1.0/f1.0.0/Conv       | Conv              | 183us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6152) dl::Model: | /body/body.11/f1/f1.0/f1.0.0/Conv/Swish | Swish             | 108us    |
+I (6152) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /body/body.11/f1/f1.1/Conv              | Conv              | 453us    |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /body/body.11/Add                       | Add               | 81us     |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /body/body.11/Add_1                     | Add               | 76us     |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /body/body.11/Relu                      | Relu              | 520us    |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /head/head.0/Conv                       | Conv              | 392us    |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /head/head.1/Conv                       | Conv              | 351us    |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /head/head.4/GlobalAveragePool          | GlobalAveragePool | 137us    |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /head/head.5/Conv                       | Conv              | 57us     |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | PPQ_Operation_60                        | Transpose         | 33us     |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | /Flatten                                | Flatten           | 10us     |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+I (6162) dl::Model: | total                                   |                   | 219849us |
+I (6162) dl::Model: +-----------------------------------------+-------------------+----------+
+
+I (6162) main_task: Returned from app_main()

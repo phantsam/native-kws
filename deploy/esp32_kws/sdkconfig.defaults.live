@@ -1,0 +1,8 @@
+# Live demo (app_live.cpp), layered on sdkconfig.defaults.esp32s3: room for Wi-Fi/ESP-NOW,
+# and the model on core 1, away from the radio and microphone on core 0.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_live.csv"
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU1=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n

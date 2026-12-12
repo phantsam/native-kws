@@ -538,6 +538,51 @@ Follows E29, which was recorded on the `e26-esp32-bringup` branch.
 * **What this does not yet include:** int8. E32 measured 0.96 points of int8 cost for non-causal τ=2 on silicon (98.02 → 97.06). If causal τ=2 quantizes similarly, a streaming ESP32 deployment lands near 96.7 %, but that is an extrapolation across two changes at once. The measurement to make is: export causal τ=2, run esp-ppq's int8 simulation (E32 showed it is bit-exact with the chip on 4,890/4,890 clips, 4 min instead of 92), then confirm on the board.
 * Files: `runs/v2_12_bcresnet-{1,2,3,8}-causal/`, `jobs/causal.txt`. `docs/ONCHIP.md` Milestone 3 now carries the causal accuracy column.
 
+### E34: BC-ResNet-2 on the ESP32-S3 (board 2) — 4/4, bit-exact, 219.5 ms, 4.3x board 1; the Transpose tax is now 57 % of the runtime (2026-11-25)
+* **Board 2, identified (`HANDOFF_DEVICE.md` §7):** ESP32-S3 (QFN56) **rev v0.1**, 8 MB quad flash (manufacturer 0x20, device 0x4017), **8 MB embedded PSRAM (AP_3v3), octal**, 40 MHz crystal, USB wired to the chip's **native USB-Serial/JTAG** (VID 303A PID 1001, `COM3`), no USB-UART bridge. Secure Boot and Flash Encryption off. The camera was not looked at and is unused. Board 1 was not plugged in.
+* **New machine, same toolchain:** Windows 11, ESP-IDF **v5.4.2** in `C:\esp\esp-idf` (tools in `C:\esp\.espressif`), Python 3.11.9 venv `.venv-device` with exactly `requirements-host.txt`, esp-dl **3.3.14**. Both §2 checks reproduce: `sim_onchip_int8.py` gives 97.06 % with identical logits on 4,890 / 4,890 board-1 clips (0 LSB), and board 1's `idf.py build` gives `0xdd670 bytes ... (41%) free`.
+* **esp-ppq target `esp32s3` quantizes this graph exactly like target `c`.** 144/144 ops quantized, no ERROR line, layerwise and graphwise noise tables identical to E32's row for row (112 rows), host margins 12.0 / 6.25 / 10.25 / 8.0 as in E32. Over the full test set the `esp32s3` simulation gives **97.06 %, logits identical to board 1's measured chip results on 4,890 / 4,890 clips.** So the S3 does not change the int8 cost or the `go` loss; only the kernels differ.
+* **Device, `app_main.cpp`: 4/4, `model->test()` PASS**, and the 4 vectors' chip logits are **identical to board 1's** (`device_output_bcresnet-2_cle.txt`): the S3's SIMD kernels are bit-exact with esp-ppq and with the plain-C kernels on this graph. **219.46 ms per inference** (profiled sum 219.8 ms) vs 951.6 ms on board 1: **4.34x**, at the same 240 MHz.
+* **Where the time goes on the S3 — the bottleneck moved:**
+
+  | op | board 1 (E32) | S3 | speed-up |
+  |---|---|---|---|
+  | Conv (56) | 682 ms | **40.5 ms** | 16.8x |
+  | Transpose (61) | 151 ms | **124.4 ms (56.6 %)** | 1.2x |
+  | ReduceMean (12) | 48 ms | 43.7 ms (19.9 %) | 1.1x |
+  | Relu (12) | 16 ms | 6.7 ms | 2.4x |
+  | RequantizeLinear (13) | 29 ms | 2.1 ms | 14x |
+  | Add (20) | 24 ms | 1.2 ms | 20x |
+
+  The convolutions got the vector speed-up Espressif's benchmarks advertise; the layout ops did not. **The Transpose tax (open thread 4) is 57 % of the S3 runtime**, and with ReduceMean three quarters of the time is spent outside the arithmetic. Removing SubSpectralNorm's reshape (a training-side model change) is worth far more on the S3 than on board 1: without the Transposes the profile sums to ~95 ms. Not attempted here.
+* **Memory:** arena (`variable`) 100.00 KB internal; `others` 54.66 KB internal + 42.08 KB PSRAM; `parameter_copy` 9.48 KB in PSRAM; model 177.50 KB in flash. Heap: boot 308,387 B internal free / 245,760 B largest block → after load 145,315 B / 40,960 B. Image 0x14eb80 B (1.31 MB, 11 % of the 1.5 MB partition free), larger than board 1's 906,750 B because of the S3 kernels and PSRAM support.
+* **What it took (negative results included):**
+  1. **The PSRAM is octal, not quad.** esptool says only "Embedded PSRAM 8MB (AP_3v3)"; 8 MB in the package means the S3R8 die, which is octal (only the 2 MB S3R2 is quad). Quad mode boot-loops with `quad_psram: PSRAM ID read error: 0x00ffffff`. Octal: vendor AP, generation 3, 64 Mbit, 80 MHz, memory test OK.
+  2. **With PSRAM enabled, `max_internal_size=0` puts the whole arena in PSRAM** (ESP-DL's greedy manager only plans internal placement when the budget exceeds the alignment). A "largest free block minus 128 KB" budget (112 KB) failed: `Failed to alloc 112.00KB internal RAM, largest available internal RAM block size 106.00KB`, because ESP-DL allocates its own structures first and splits the block. A fixed **100 KB** internal budget holds τ=2's arena; larger models will spill the rest to PSRAM. Without PSRAM the value is ignored, so board 1's firmware is unchanged.
+  3. **Native USB re-enumerates on reset,** so the capture handle dies and the S3 finishes all 4 inferences before the port is back: `serial_capture.py` read 0 bytes. Native-USB builds now wait 4 s in `app_main` before starting, and `scripts/serial_capture_usb.py` resets, waits for the port to re-enumerate (0.2 s here), reopens and reads.
+  4. **Auto-reset into download mode works on this board:** `idf.py -p COM3 flash` succeeded every time, no BOOT button, ~9 s for the app.
+  5. A target-specific build rewrites `dependencies.lock`'s `target:` line, and a fresh lock file resolves esp-dl **3.3.15**, whose image no longer fits the partition (`0x182390`). The S3 has its own `dependencies.lock.esp32s3`, seeded from board 1's so it pins 3.3.14 too.
+* **How it is built** (board 1's `sdkconfig`, `sdkconfig.defaults`, `dependencies.lock` and `main/models/` untouched): `idf.py -B build_s3 -DIDF_TARGET=esp32s3 -DSDKCONFIG=sdkconfig.esp32s3 -DSDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32s3 build` (in PowerShell, quote each `-D` argument). `sdkconfig.defaults.esp32s3`: 8 MB QIO flash at 80 MHz, octal PSRAM at 80 MHz, 64 KB data cache with 64 B lines, console on USB-Serial/JTAG, otherwise board 1's settings. The model is `main/models_s3/model.espdl` (`quantize_onchip.py --target esp32s3 --out deploy/esp32_kws/main/models_s3/model.espdl`); `main/CMakeLists.txt` selects `models_s3/` when `IDF_TARGET` is esp32s3.
+* **Not done yet:** milestone 2 on the S3. `app_eval.cpp` talks on UART0, which does not reach the host on this board; it needs the `usb_serial_jtag` driver. Given the bit-exact 4/4 and the identical simulation, the expected result is 97.06 % at ~220 ms per clip, but that is a prediction until the board runs it.
+* Files: `deploy/esp32_kws/device_output_bcresnet-2_esp32s3.txt`, `quantize_report_bcresnet-2_esp32s3.txt`, `sdkconfig.defaults.esp32s3`, `sdkconfig.esp32s3`, `dependencies.lock.esp32s3`, `main/models_s3/`, `scripts/serial_capture_usb.py`. The board holds the τ=2 `app_main` firmware.
+
+### E35: Milestone 2 on the ESP32-S3 — 97.06 % on 4,890 clips at 218.8 ms, logits identical to board 1 on every clip (2026-12-10)
+* **Transport.** `app_eval.cpp` now has a native-USB path, compiled only when the console is on USB-Serial/JTAG: the same protocol over the `usb_serial_jtag` driver (4 KB rx/tx buffers; no baud rate, so `eval_onchip.py`'s `--baud` is ignored), "ready" repeated every 0.5 s until the host's first byte arrives (the host opens the port after the boot log is gone), and the same fixed 100 KB internal arena budget as `app_main.cpp` when PSRAM is on. Board 1's UART path, baud and `ready` log line are unchanged; its eval image is 816,416 B (E32: 816,162). Built as `idf.py -B build_s3_eval -DIDF_TARGET=esp32s3 -DSDKCONFIG=sdkconfig.esp32s3 -DSDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32s3 -DKWS_APP=eval build`, image 0x136c70 B (17 % free). `scripts/eval_onchip.py` drove it unmodified. Ready line: free internal 116,095 B, largest block 31,744 B.
+* **Result.**
+
+  | | board 1, ESP32 (E32) | **board 2, ESP32-S3** |
+  |---|---|---|
+  | chip int8, 4,890 clips | 97.06 % | **97.06 %** |
+  | host float32, same clips | 98.02 % | 98.02 % |
+  | cost of int8 | 0.96 points | **0.96 points** |
+  | chip ≠ float | 102 | **102** |
+  | mean inference | 951.6 ms | **218.8 ms** (218.72–220.61, sd 0.056) |
+  | end to end per clip | 1.13 s (921600 baud) | **0.24 s** (native USB) |
+
+  **The S3's int8 logits are identical to board 1's on 4,890 / 4,890 clips, and to esp-ppq's `esp32s3` simulation on 4,890 / 4,890** (`sim_onchip_int8.py --target esp32s3 --chip ...`: max |diff| 0 LSB, argmax differs on 0). Same top confusions, led by `go → down` ×16, `go → _unknown_` ×15, `go → no` ×7. The S3's SIMD kernels change the time and nothing else: **4.35x faster, bit-for-bit the same answers.** The `go` loss (open thread 1) is a property of the quantized model, not of either chip, so localizing it stays a host-only job.
+* **One stall, and what it was.** The first pass stopped at clip 2,721 with `device went silent` after 2,700 clips at a steady 0.24 s per clip. The board was then found in the ROM download mode, `rst:0x15 (USB_UART_CHIP_RESET), boot:0x22 (DOWNLOAD(USB/UART0)) waiting for download`, and every reset (`serial_capture_usb.py`, `esptool --after hard_reset`) went back there, so GPIO0 was being read low at reset. Unplugging and replugging the board cleared it, and the owner reports pressing the board's buttons around then, so a held or bouncing BOOT button is the likely cause; not proven. The firmware was intact (buttons do not erase flash), and `--resume` measured the remaining 2,169 clips with no further problem; latency was identical before and after (218.80 ms both). **If the S3 goes silent, first listen on the port for the ROM's "waiting for download" line before suspecting the firmware.**
+* Files: `deploy/esp32_kws/onchip_eval_bcresnet-2_esp32s3.json` (4,890 clips: prediction, latency, 12 int8 logits each), `main/app_eval.cpp`. The board holds the eval firmware.
+
 ---
 
 ## Planned next

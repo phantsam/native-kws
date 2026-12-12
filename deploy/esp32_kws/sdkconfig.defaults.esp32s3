@@ -1,0 +1,33 @@
+# Board 2: ESP32-S3 (QFN56) rev v0.1, 8 MB quad flash, 8 MB embedded octal PSRAM (AP_3v3),
+# USB wired to the chip's native USB-Serial/JTAG. Board 1's sdkconfig / sdkconfig.defaults
+# stay as they are; build this one into its own directory and sdkconfig:
+#   idf.py -B build_s3 -DIDF_TARGET=esp32s3 -DSDKCONFIG=sdkconfig.esp32s3 -DSDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32s3 build
+# This file replaces sdkconfig.defaults for that build (it is not layered on top of it), so
+# it repeats the shared settings.
+
+# Shared with board 1
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+
+# Flash: 8 MB, quad (the eFuse says 4 data lines), 80 MHz
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# PSRAM: 8 MB embedded. 8 MB in the package means the S3R8 die, which is OCTAL PSRAM
+# (only the 2 MB S3R2 is quad). Quad mode boot-loops with "PSRAM ID read error: 0x00ffffff".
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Weights are read from flash through the cache; give it the largest data cache
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+
+# Console over the native USB-Serial/JTAG (there is no USB-UART bridge on this board)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

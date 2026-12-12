@@ -7,7 +7,11 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "test_vectors.h"
+
+#define KWS_USB_START_DELAY_MS 4000
 
 extern const uint8_t model_espdl[] asm("_binary_model_espdl_start");
 static const char *TAG = "kws";
@@ -22,10 +26,28 @@ static void log_heap(const char *when)
 
 extern "C" void app_main(void)
 {
+#if CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG
+    // Native USB (board 2): a reset re-enumerates the USB port, so the host cannot be
+    // listening until a moment after boot. Wait for scripts/serial_capture_usb.py to
+    // reopen it; the whole run otherwise finishes before anyone is there to read it.
+    vTaskDelay(pdMS_TO_TICKS(KWS_USB_START_DELAY_MS));
+#endif
     log_heap("boot");
 
     // param_copy=false: weights stay in flash; the ESP32 has no room to copy ~321 KB into DRAM.
-    dl::Model *model = new dl::Model((const char *)model_espdl, fbs::MODEL_LOCATION_IN_FLASH_RODATA, 0,
+    // max_internal_size: with PSRAM enabled, 0 makes ESP-DL put the whole arena in PSRAM.
+    // Instead give it a fixed internal budget and spill only the rest to PSRAM. 100 KB holds
+    // tau=2's whole 98.64 KB arena in internal RAM, as on board 1. It has to be fixed: ESP-DL
+    // allocates its own structures (~50 KB on the S3) before the arena and splits the largest
+    // free block, so "largest block minus headroom" (tried: 245,760 - 128 KB = 112 KB) failed
+    // against the 106 KB left. Without PSRAM the value is ignored, so board 1 is unchanged.
+#if CONFIG_SPIRAM
+    const int max_internal = 100 * 1024;
+#else
+    const int max_internal = 0;
+#endif
+    ESP_LOGI(TAG, "max_internal_size for the arena: %d B", max_internal);
+    dl::Model *model = new dl::Model((const char *)model_espdl, fbs::MODEL_LOCATION_IN_FLASH_RODATA, max_internal,
                                      dl::MEMORY_MANAGER_GREEDY, nullptr, false);
     log_heap("after load");
 
